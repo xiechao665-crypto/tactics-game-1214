@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Tactics — turn-based tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>EMBERFALL TACTICS</h1>
+        <p id="mission-line">Chapter 1 · The Ashen Ford — rout the raiders</p>
+      </div>
+    </div>
+    <div id="phase-banner" class="phase player">PLAYER PHASE</div>
+    <div class="top-stats">
+      <div><span>Turn</span><strong id="stat-turn">1</strong></div>
+      <div><span>Score</span><strong id="stat-score">0</strong></div>
+      <div><span>Enemies</span><strong id="stat-enemies">0</strong></div>
+      <button id="btn-sound" class="ghost-btn" type="button">Sound: on</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="board-wrap">
+      <canvas id="board" width="864" height="648" aria-label="Tactics board"></canvas>
+      <div id="board-hint">Click a blue unit · blue tiles = move range · red rings = attackable · E = end turn · Tab = next unit</div>
+      <div id="overlay" class="hidden">
+        <div id="overlay-card">
+          <h2 id="overlay-title">Victory</h2>
+          <p id="overlay-text"></p>
+          <div id="overlay-stats"></div>
+          <button id="overlay-btn" class="primary-btn" type="button">Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="turn-order-panel">
+        <h2>Turn order</h2>
+        <ol id="turn-order"></ol>
+      </section>
+
+      <section class="panel" id="unit-panel">
+        <h2 id="unit-name">Select a unit</h2>
+        <div id="unit-body">Your five ember-wardens wait for orders. Terrain matters: forests grant cover, hills extend range, forts heal.</div>
+        <div id="action-row">
+          <button id="btn-attack" class="action-btn" type="button" disabled>Attack</button>
+          <button id="btn-skill" class="action-btn skill" type="button" disabled>Skill</button>
+          <button id="btn-wait" class="action-btn" type="button" disabled>Wait</button>
+        </div>
+        <div id="preview" class="hidden"></div>
+        <div id="preview-row" class="hidden">
+          <button id="btn-confirm" class="primary-btn" type="button">Strike!</button>
+          <button id="btn-cancel" class="ghost-btn" type="button">Cancel</button>
+        </div>
+      </section>
+
+      <section class="panel" id="terrain-panel">
+        <h2>Terrain</h2>
+        <ul class="terrain-legend">
+          <li><i class="sw forest"></i>Forest — +2 DEF, +15 evade, cost 2</li>
+          <li><i class="sw hill"></i>Hill — +1 DEF, +1 range, cost 2</li>
+          <li><i class="sw fort"></i>Fort — +3 DEF, heals 4 / turn</li>
+          <li><i class="sw water"></i>River — impassable</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="log-panel">
+        <h2>Battle log</h2>
+        <ul id="log"></ul>
+      </section>
+
+      <button id="btn-end" class="primary-btn big" type="button">End turn ⏎</button>
+      <button id="btn-restart" class="ghost-btn" type="button">Restart chapter</button>
+    </aside>
+  </main>
+</div>
+<noscript><p style="text-align:center;padding:20px">Emberfall Tactics needs JavaScript enabled.</p></noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
